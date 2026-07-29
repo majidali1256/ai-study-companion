@@ -198,3 +198,49 @@ async def generate_plan(request: PlanGenerationRequest):
         raise HTTPException(status_code=500, detail=f"Study Plan Generation Error: {str(exc)}")
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Unexpected error: {str(exc)}")
+
+
+from backend.services.quiz_service import (
+    generate_adaptive_quiz,
+    save_quiz_attempt,
+    get_student_progress
+)
+
+
+@app.post("/api/quiz")
+async def create_quiz(
+    topic: str = Form("Machine Learning"),
+    difficulty: str = Form("medium"),
+    num_questions: int = Form(4)
+):
+    """
+    Week 4: Generates an adaptive multiple-choice quiz from Qdrant retrieved study notes.
+    """
+    retrieved = qdrant_service.search_relevant_chunks(topic, limit=4)
+    if not retrieved:
+        raise HTTPException(
+            status_code=400,
+            detail="No study material found for this topic. Please upload notes first."
+        )
+    return generate_adaptive_quiz(topic, retrieved, difficulty, num_questions)
+
+
+@app.post("/api/quiz/submit")
+async def submit_quiz(
+    topic: str = Form(...),
+    difficulty: str = Form("medium"),
+    total_questions: int = Form(...),
+    correct_answers: int = Form(...)
+):
+    """
+    Week 4: Submits quiz results and updates student mastery & progress persistence.
+    """
+    return save_quiz_attempt(topic, difficulty, total_questions, correct_answers)
+
+
+@app.get("/api/progress")
+def view_progress():
+    """
+    Week 4: Retrieves student study progress, quiz averages, and mastery levels across all topics.
+    """
+    return {"progress": get_student_progress()}

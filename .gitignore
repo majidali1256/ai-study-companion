@@ -17,3 +17,4 @@ build/
 # Uploads / Temp
 uploads/
 data/uploads/
+.env

@@ -214,131 +214,126 @@ export default function StudyCompanionDashboard() {
   };
 
   const suggestedTopics = [
-    "Neural Networks & Deep Learning",
-    "Linear Algebra & Vectors",
-    "Data Structures & Algorithms",
-    "Computer Vision Architecture"
+    "Neural Networks",
+    "Linear Algebra",
+    "Algorithms",
+    "Computer Vision"
   ];
 
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100 flex flex-col font-sans pb-20">
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-body pb-20 relative overflow-hidden">
       
+      {/* Decorative bg elements */}
+      <div className="absolute top-[-100px] left-[-100px] w-96 h-96 bg-primary opacity-5 rounded-full blur-3xl -z-10 pointer-events-none" />
+      <div className="absolute bottom-[-100px] right-[-100px] w-96 h-96 bg-secondary opacity-5 rounded-full blur-3xl -z-10 pointer-events-none" />
+
       {/* Navbar / Top Header */}
-      <header className="border-b border-slate-800/80 bg-[#090d19]/90 backdrop-blur-xl sticky top-0 z-50 px-6 py-4">
+      <header className="border-b-4 border-border bg-white sticky top-0 z-50 px-6 py-4 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center space-x-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-500 to-emerald-400 p-[1px] shadow-lg shadow-purple-900/30">
-              <div className="w-full h-full bg-[#0b0f1d] rounded-[15px] flex items-center justify-center">
-                <BookOpen className="w-5 h-5 text-purple-400" />
-              </div>
+          <div className="flex items-center space-x-4">
+            <div className="w-14 h-14 rounded-xl bg-primary flex items-center justify-center shadow-md rotate-[-3deg] hover:rotate-0 transition-transform cursor-pointer border-b-4 border-foreground/20">
+              <BookOpen className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
-                AI Study Companion
-                <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
-                  RAG Vector Pipeline
+              <h1 className="text-3xl font-display font-extrabold text-foreground tracking-tight flex items-center gap-3">
+                Study<span className="text-primary">Companion</span>
+                <span className="text-sm font-body px-3 py-1 rounded-full bg-secondary/10 text-primary border-2 border-primary/20">
+                  AI Mode
                 </span>
               </h1>
-              <p className="text-xs text-slate-400">Zeppelin Lab Fellowship • Week 3 Part 1</p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-3 text-xs">
-            <div className="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800">
-              <Database className="w-3.5 h-3.5 text-cyan-400" />
-              <span className="text-slate-400">Collection:</span>
-              <span className="font-mono text-cyan-300 font-medium">{qdrantCollection}</span>
-              <span className="text-slate-500">({vectorCount} vectors)</span>
+          <div className="flex items-center space-x-3 text-sm font-bold">
+            <div className="hidden sm:flex items-center space-x-2 px-4 py-2 rounded-xl bg-muted border-2 border-border">
+              <Database className="w-4 h-4 text-accent" />
+              <span className="text-foreground">{vectorCount} Vectors</span>
             </div>
 
-            <div className="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
-              <span className={`w-2 h-2 rounded-full ${systemOnline ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}`}></span>
-              <span className="text-slate-200 font-medium">{systemOnline ? "API Online (Port 8002)" : "Connecting..."}</span>
+            <div className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-white border-2 border-border shadow-sm">
+              <span className={`w-3 h-3 rounded-full ${systemOnline ? "bg-accent animate-pulse" : "bg-destructive"}`}></span>
+              <span className="text-foreground">{systemOnline ? "API Online" : "Offline"}</span>
             </div>
           </div>
         </div>
       </header>
 
       {/* Main Content Layout */}
-      <main className="max-w-7xl mx-auto px-6 pt-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 flex-1">
+      <main className="max-w-7xl mx-auto px-6 pt-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 flex-1">
         
         {/* Left Column (5 Cols): Ingestion & Vector Retrieval */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-8">
           
           {/* Step 1 Card: Document Ingestion */}
-          <div className="glass-panel rounded-2xl p-6 relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs flex items-center justify-center border border-emerald-500/30">1</span>
-                Document Ingestion
+          <div className="card border-4 border-border relative overflow-hidden bg-white shadow-[8px_8px_0px_rgba(254,205,211,1)]">
+            <div className="absolute top-0 left-0 w-full h-2 bg-secondary" />
+            
+            <div className="flex items-center gap-3 mb-6 mt-2">
+              <div className="w-10 h-10 rounded-lg bg-secondary text-white text-xl font-display font-bold flex items-center justify-center rotate-[-5deg] shadow-sm">1</div>
+              <h2 className="text-2xl font-display font-bold text-foreground">
+                Add Knowledge
               </h2>
-              <span className="text-[11px] text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-md font-mono">.pdf .docx .txt</span>
             </div>
 
-            <form onSubmit={handleFileUpload} className="space-y-4">
-              <div className="border-2 border-dashed border-slate-800 hover:border-purple-500/50 transition-all rounded-2xl p-6 text-center cursor-pointer bg-slate-950/40 relative group">
+            <form onSubmit={handleFileUpload} className="space-y-5">
+              <div className="border-4 border-dashed border-border hover:border-secondary transition-all rounded-xl p-8 text-center cursor-pointer bg-muted relative group">
                 <input
                   type="file"
                   accept=".pdf,.docx,.doc,.txt"
                   onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
                   className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
                 />
-                <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                  <Upload className="w-6 h-6 text-purple-400" />
+                <div className="w-16 h-16 rounded-full bg-white border-4 border-border flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-sm">
+                  <Upload className="w-8 h-8 text-primary" />
                 </div>
-                <p className="text-sm font-semibold text-slate-200">
-                  {selectedFile ? selectedFile.name : "Choose Syllabus or Study Notes"}
+                <p className="text-lg font-bold text-foreground">
+                  {selectedFile ? selectedFile.name : "Drop your syllabus here!"}
                 </p>
-                <p className="text-xs text-slate-500 mt-1">
-                  Chunks document into ~350 tokens & indexes into Qdrant DB
+                <p className="text-sm text-foreground/60 mt-2 font-medium">
+                  We'll read it and index it into our smart database.
                 </p>
               </div>
 
               <button
                 type="submit"
                 disabled={!selectedFile || isIngesting}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-900/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+                className="btn-primary w-full text-lg flex items-center justify-center gap-2"
               >
                 {isIngesting ? (
                   <>
-                    <RefreshCw className="w-4 h-4 animate-spin text-slate-950" />
-                    Chunking & Indexing Embeddings...
+                    <RefreshCw className="w-5 h-5 animate-spin" />
+                    Processing...
                   </>
                 ) : (
                   <>
-                    <Database className="w-4 h-4 text-slate-950" />
-                    Ingest & Store in Qdrant
+                    <Database className="w-5 h-5" />
+                    Upload & Learn
                   </>
                 )}
               </button>
             </form>
 
             {ingestError && (
-              <div className="mt-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+              <div className="mt-4 p-4 rounded-xl bg-destructive/10 border-2 border-destructive text-destructive font-bold flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 shrink-0" />
                 {ingestError}
               </div>
             )}
 
             {ingestStats && (
-              <div className="mt-4 p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-3">
-                <div className="flex items-center justify-between text-xs text-emerald-400 font-semibold">
-                  <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4" /> Indexing Complete</span>
-                  <span className="font-mono text-[10px] bg-emerald-500/15 px-2 py-0.5 rounded border border-emerald-500/30">{ingestStats.collection_name}</span>
+              <div className="mt-5 p-4 rounded-xl bg-white border-2 border-accent/30 space-y-3">
+                <div className="flex items-center justify-between font-bold text-accent">
+                  <span className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5" /> Saved to Brain!</span>
                 </div>
-
-                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800 text-center text-xs">
-                  <div className="p-2 rounded-lg bg-slate-950/60">
-                    <div className="text-[10px] text-slate-500 uppercase font-mono">Document</div>
-                    <div className="font-bold text-slate-200 truncate mt-0.5">{ingestStats.filename}</div>
+                <div className="grid grid-cols-3 gap-3 text-center text-sm">
+                  <div className="p-3 rounded-xl bg-muted border-2 border-border">
+                    <div className="font-bold text-foreground truncate">{ingestStats.filename}</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-950/60">
-                    <div className="text-[10px] text-slate-500 uppercase font-mono">Chunks</div>
-                    <div className="font-bold text-purple-400 mt-0.5">{ingestStats.total_chunks}</div>
+                  <div className="p-3 rounded-xl bg-muted border-2 border-border">
+                    <div className="font-bold text-primary">{ingestStats.total_chunks} Chunks</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-950/60">
-                    <div className="text-[10px] text-slate-500 uppercase font-mono">Vectors</div>
-                    <div className="font-bold text-cyan-400 mt-0.5">{ingestStats.stored_vectors}</div>
+                  <div className="p-3 rounded-xl bg-muted border-2 border-border">
+                    <div className="font-bold text-accent">{ingestStats.stored_vectors} Vectors</div>
                   </div>
                 </div>
               </div>
@@ -346,41 +341,43 @@ export default function StudyCompanionDashboard() {
           </div>
 
           {/* Step 2 Card: Qdrant Vector Retrieval */}
-          <div className="glass-panel rounded-2xl p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 text-xs flex items-center justify-center border border-cyan-500/30">2</span>
-                Vector Similarity Search
+          <div className="card border-4 border-border relative overflow-hidden bg-white shadow-[8px_8px_0px_rgba(254,205,211,1)]">
+            <div className="absolute top-0 left-0 w-full h-2 bg-primary" />
+            
+            <div className="flex items-center gap-3 mb-6 mt-2">
+              <div className="w-10 h-10 rounded-lg bg-primary text-white text-xl font-display font-bold flex items-center justify-center rotate-[5deg] shadow-sm">2</div>
+              <h2 className="text-2xl font-display font-bold text-foreground">
+                Search & Generate
               </h2>
             </div>
 
-            <form onSubmit={(e) => { e.preventDefault(); handleSearchRetrieval(); }} className="space-y-3">
+            <form onSubmit={(e) => { e.preventDefault(); handleSearchRetrieval(); }} className="space-y-4">
               <div className="relative">
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Enter topic (e.g., Neural Networks)..."
-                  className="w-full bg-slate-950/80 border border-slate-800 focus:border-cyan-500 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none transition-all pr-24 font-medium"
+                  placeholder="What do you want to study?"
+                  className="input w-full pr-28 text-lg font-bold border-2"
                 />
                 <button
                   type="submit"
                   disabled={!searchQuery.trim() || isSearching}
-                  className="absolute right-2 top-2 bottom-2 px-3.5 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-xs rounded-lg transition-colors border border-cyan-500/40 font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="absolute right-2 top-2 bottom-2 px-4 bg-accent hover:bg-accent/90 text-white rounded-lg transition-colors font-bold flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
-                  {isSearching ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
-                  Search
+                  {isSearching ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+                  Find
                 </button>
               </div>
 
               {/* Quick Topic Chips */}
-              <div className="flex flex-wrap gap-1.5 pt-1">
+              <div className="flex flex-wrap gap-2 pt-2">
                 {suggestedTopics.map((topic, i) => (
                   <button
                     key={i}
                     type="button"
                     onClick={() => { setSearchQuery(topic); handleSearchRetrieval(topic); }}
-                    className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-cyan-300 border border-slate-800 transition-colors"
+                    className="px-3 py-1.5 rounded-full bg-secondary/10 hover:bg-secondary/20 text-primary border-2 border-secondary/30 font-bold transition-colors"
                   >
                     + {topic}
                   </button>
@@ -389,29 +386,32 @@ export default function StudyCompanionDashboard() {
             </form>
 
             {searchError && (
-              <div className="mt-3 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+              <div className="mt-4 p-4 rounded-xl bg-destructive/10 border-2 border-destructive text-destructive font-bold flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 shrink-0" />
                 {searchError}
               </div>
             )}
 
             {/* Retrieved Vector Chunks Display */}
             {retrievedChunks.length > 0 && (
-              <div className="mt-5 space-y-3">
-                <div className="flex items-center justify-between text-xs text-slate-400 px-1 font-mono">
-                  <span>Retrieved Qdrant Chunks:</span>
-                  <span className="text-cyan-400 font-bold">{retrievedChunks.length} Context Items</span>
+              <div className="mt-6 space-y-4">
+                <div className="flex items-center justify-between font-bold">
+                  <span className="text-foreground">Found in your notes:</span>
+                  <span className="text-accent bg-accent/10 px-3 py-1 rounded-full border border-accent/20">
+                    {retrievedChunks.length} items
+                  </span>
                 </div>
 
-                <div className="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+                <div className="space-y-3 max-h-[300px] overflow-y-auto pr-2">
                   {retrievedChunks.map((chunk, idx) => (
-                    <div key={idx} className="glass-card glass-card-hover rounded-xl p-3.5 text-xs space-y-2">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-mono text-slate-400 font-medium">{chunk.chunk_id}</span>
-                        <span className="text-emerald-400 font-bold bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/30 font-mono">
-                          {(chunk.score * 100).toFixed(1)}% match
+                    <div key={idx} className="bg-muted rounded-xl p-4 border-2 border-border hover:border-primary transition-colors cursor-pointer space-y-2">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-mono text-foreground/60 font-bold">{chunk.chunk_id.substring(0,8)}...</span>
+                        <span className="text-accent font-extrabold bg-white px-2 py-1 rounded-full border-2 border-accent/20">
+                          {(chunk.score * 100).toFixed(0)}% Match
                         </span>
                       </div>
-                      <p className="text-slate-300 leading-relaxed line-clamp-3">{chunk.text}</p>
+                      <p className="text-foreground font-medium leading-snug line-clamp-3 text-sm">{chunk.text}</p>
                     </div>
                   ))}
                 </div>
@@ -419,17 +419,17 @@ export default function StudyCompanionDashboard() {
                 <button
                   onClick={handleGenerateStudyPlan}
                   disabled={isGeneratingPlan}
-                  className="w-full mt-4 py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm transition-all shadow-lg shadow-purple-900/30 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="btn-primary w-full text-lg flex items-center justify-center gap-2 mt-4"
                 >
                   {isGeneratingPlan ? (
                     <>
-                      <Sparkles className="w-4 h-4 animate-spin text-white" />
-                      Generating JSON Study Plan via Gemini...
+                      <Sparkles className="w-5 h-5 animate-spin" />
+                      Creating Plan...
                     </>
                   ) : (
                     <>
-                      <BrainCircuit className="w-4 h-4 text-purple-300" />
-                      Generate AI Study Plan
+                      <Sparkles className="w-5 h-5" />
+                      Create My Study Plan!
                     </>
                   )}
                 </button>
@@ -440,130 +440,130 @@ export default function StudyCompanionDashboard() {
 
         {/* Right Column (7 Cols): Interactive AI Study Plan Output */}
         <div className="lg:col-span-7">
-          <div className="glass-panel rounded-2xl p-6 min-h-[640px] flex flex-col">
+          <div className="card border-4 border-border bg-white min-h-[700px] flex flex-col shadow-[12px_12px_0px_rgba(251,113,133,0.3)]">
             
             {/* Header & Tabs */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800/80 gap-3">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-purple-400" />
-                Structured JSON Study Plan
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b-4 border-muted gap-4">
+              <h2 className="text-2xl font-display font-extrabold text-foreground flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                Your Study Plan
               </h2>
 
               {studyPlan && (
-                <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+                <div className="flex items-center gap-2 bg-muted p-1.5 rounded-xl border-2 border-border font-bold">
                   <button
                     onClick={() => setActiveTab("modules")}
-                    className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
-                      activeTab === "modules" ? "bg-purple-600 text-white font-semibold" : "text-slate-400 hover:text-slate-200"
+                    className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
+                      activeTab === "modules" ? "bg-primary text-white shadow-sm" : "text-foreground/70 hover:bg-white"
                     }`}
                   >
-                    <ListOrdered className="w-3.5 h-3.5" /> Modules
+                    <ListOrdered className="w-4 h-4" /> Steps
                   </button>
                   <button
                     onClick={() => setActiveTab("terms")}
-                    className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
-                      activeTab === "terms" ? "bg-purple-600 text-white font-semibold" : "text-slate-400 hover:text-slate-200"
+                    className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
+                      activeTab === "terms" ? "bg-primary text-white shadow-sm" : "text-foreground/70 hover:bg-white"
                     }`}
                   >
-                    <BookMarked className="w-3.5 h-3.5" /> Terms
+                    <BookMarked className="w-4 h-4" /> Terms
                   </button>
                   <button
                     onClick={() => setActiveTab("tips")}
-                    className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
-                      activeTab === "tips" ? "bg-purple-600 text-white font-semibold" : "text-slate-400 hover:text-slate-200"
+                    className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
+                      activeTab === "tips" ? "bg-primary text-white shadow-sm" : "text-foreground/70 hover:bg-white"
                     }`}
                   >
-                    <Zap className="w-3.5 h-3.5" /> Tips
+                    <Zap className="w-4 h-4" /> Tips
                   </button>
                   <button
                     onClick={() => setActiveTab("json")}
-                    className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
-                      activeTab === "json" ? "bg-purple-600 text-white font-semibold" : "text-slate-400 hover:text-slate-200"
+                    className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
+                      activeTab === "json" ? "bg-primary text-white shadow-sm" : "text-foreground/70 hover:bg-white"
                     }`}
                   >
-                    <Code className="w-3.5 h-3.5" /> JSON
+                    <Code className="w-4 h-4" /> Raw
                   </button>
                 </div>
               )}
             </div>
 
             {planError && (
-              <div className="my-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+              <div className="my-6 p-4 rounded-xl bg-destructive/10 border-2 border-destructive text-destructive font-bold flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 shrink-0" />
                 {planError}
               </div>
             )}
 
             {!studyPlan && !isGeneratingPlan && (
-              <div className="flex-1 flex flex-col items-center justify-center text-center p-8 text-slate-500">
-                <div className="w-16 h-16 rounded-3xl bg-slate-900/80 border border-slate-800 flex items-center justify-center mb-4">
-                  <Layers className="w-8 h-8 text-purple-400 stroke-[1.5]" />
+              <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
+                <div className="w-24 h-24 rounded-3xl bg-muted border-4 border-border flex items-center justify-center mb-6 rotate-[-5deg]">
+                  <Layers className="w-12 h-12 text-primary" />
                 </div>
-                <p className="text-base font-bold text-slate-300">No Study Plan Generated</p>
-                <p className="text-xs text-slate-500 max-w-md mt-1.5 leading-relaxed">
-                  Upload study notes on the left, type a target topic, search Qdrant vector DB for relevant chunks, then click <span className="text-purple-400 font-semibold">"Generate AI Study Plan"</span>.
+                <h3 className="text-2xl font-display font-bold text-foreground">Ready to Learn!</h3>
+                <p className="text-lg text-foreground/60 max-w-md mt-2 font-medium">
+                  Upload your notes, tell me what you want to study, and I'll create a step-by-step learning adventure for you.
                 </p>
               </div>
             )}
 
             {isGeneratingPlan && (
-              <div className="flex-1 flex flex-col items-center justify-center text-center p-8 text-slate-400">
-                <div className="relative mb-6">
-                  <div className="w-16 h-16 rounded-3xl bg-purple-600/20 border border-purple-500/40 flex items-center justify-center animate-pulse">
-                    <Sparkles className="w-8 h-8 text-purple-400 animate-spin" />
-                  </div>
+              <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
+                <div className="w-24 h-24 rounded-3xl bg-secondary border-4 border-primary flex items-center justify-center mb-6 animate-pulse shadow-lg">
+                  <Sparkles className="w-12 h-12 text-white animate-spin" />
                 </div>
-                <p className="text-base font-bold text-white">Generating Structured JSON Plan</p>
-                <p className="text-xs text-slate-400 max-w-sm mt-1.5">
-                  Gemini Flash is processing retrieved Qdrant context chunks & generating Pydantic schema validated JSON...
+                <h3 className="text-2xl font-display font-bold text-foreground">Crafting Your Plan...</h3>
+                <p className="text-lg text-foreground/60 max-w-md mt-2 font-medium">
+                  Reading your notes and building a smart study guide.
                 </p>
               </div>
             )}
 
             {studyPlan && (
-              <div className="mt-6 flex-1 space-y-6">
+              <div className="mt-8 flex-1 space-y-8">
                 
                 {/* Hero Summary Card */}
-                <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-900/40 via-indigo-900/30 to-slate-900 border border-purple-500/30 relative overflow-hidden">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-mono font-bold text-purple-300 bg-purple-500/20 px-3 py-1 rounded-full border border-purple-500/30">
-                      Target Topic: {studyPlan.target_topic}
+                <div className="p-6 rounded-2xl bg-primary border-4 border-foreground relative overflow-hidden text-white shadow-[6px_6px_0px_#881337]">
+                  <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+                    <span className="text-sm font-bold bg-white text-primary px-4 py-1.5 rounded-full border-2 border-foreground">
+                      Goal: {studyPlan.target_topic}
                     </span>
-                    <span className="text-xs text-slate-300 flex items-center gap-1.5 font-medium bg-slate-900/80 px-2.5 py-1 rounded-lg border border-slate-800">
-                      <Clock className="w-3.5 h-3.5 text-purple-400" /> {studyPlan.estimated_total_hours} Hours Total
+                    <span className="text-sm font-bold flex items-center gap-2 bg-secondary text-white px-4 py-1.5 rounded-full border-2 border-foreground">
+                      <Clock className="w-4 h-4" /> {studyPlan.estimated_total_hours} Hours
                     </span>
                   </div>
-                  <h3 className="text-lg font-extrabold text-white mb-2">{studyPlan.title}</h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">{studyPlan.overview}</p>
+                  <h3 className="text-3xl font-display font-extrabold mb-3 leading-tight">{studyPlan.title}</h3>
+                  <p className="text-lg font-medium opacity-90 leading-relaxed">{studyPlan.overview}</p>
                 </div>
 
                 {/* TAB 1: MODULES */}
                 {activeTab === "modules" && (
-                  <div className="space-y-4">
+                  <div className="space-y-6">
                     {studyPlan.modules.map((mod, idx) => (
-                      <div key={idx} className="glass-card glass-card-hover rounded-2xl p-4 space-y-3.5">
-                        <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-                          <h4 className="text-sm font-bold text-slate-100 flex items-center gap-2.5">
-                            <span className="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-400 text-xs font-extrabold flex items-center justify-center border border-emerald-500/30">
+                      <div key={idx} className="bg-white rounded-2xl p-6 border-4 border-border hover:border-accent transition-colors shadow-sm">
+                        <div className="flex items-center justify-between pb-4 border-b-2 border-muted mb-4">
+                          <h4 className="text-xl font-display font-bold text-foreground flex items-center gap-3">
+                            <span className="w-10 h-10 rounded-xl bg-accent text-white text-lg font-extrabold flex items-center justify-center shadow-sm rotate-[-3deg]">
                               {mod.module_number}
                             </span>
                             {mod.module_title}
                           </h4>
-                          <span className="text-xs text-slate-400 font-mono bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">
+                          <span className="text-sm font-bold bg-muted px-4 py-1.5 rounded-full border-2 border-border text-foreground">
                             {mod.estimated_minutes} mins
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           {/* Key Concepts */}
-                          <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400 block mb-2 font-mono">
+                          <div className="p-5 rounded-2xl bg-secondary/10 border-2 border-secondary/30">
+                            <span className="text-sm font-bold uppercase tracking-wider text-secondary block mb-3">
                               Key Concepts
                             </span>
-                            <ul className="space-y-1.5">
+                            <ul className="space-y-2">
                               {mod.key_concepts.map((c, i) => (
-                                <li key={i} className="text-slate-300 flex items-start gap-1.5">
-                                  <ChevronRight className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
+                                <li key={i} className="text-foreground font-medium flex items-start gap-2">
+                                  <ChevronRight className="w-5 h-5 text-secondary shrink-0" />
                                   <span>{c}</span>
                                 </li>
                               ))}
@@ -571,14 +571,14 @@ export default function StudyCompanionDashboard() {
                           </div>
 
                           {/* Action Steps */}
-                          <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400 block mb-2 font-mono">
+                          <div className="p-5 rounded-2xl bg-accent/10 border-2 border-accent/30">
+                            <span className="text-sm font-bold uppercase tracking-wider text-accent block mb-3">
                               Action Steps
                             </span>
-                            <ul className="space-y-1.5">
+                            <ul className="space-y-2">
                               {mod.action_steps.map((a, i) => (
-                                <li key={i} className="text-slate-300 flex items-start gap-1.5">
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                                <li key={i} className="text-foreground font-medium flex items-start gap-2">
+                                  <CheckCircle2 className="w-5 h-5 text-accent shrink-0" />
                                   <span>{a}</span>
                                 </li>
                               ))}
@@ -588,11 +588,11 @@ export default function StudyCompanionDashboard() {
 
                         {/* Review Questions */}
                         {mod.review_questions && mod.review_questions.length > 0 && (
-                          <div className="p-3 rounded-xl bg-purple-950/20 border border-purple-500/20 text-xs">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-1 mb-1 font-mono">
-                              <HelpCircle className="w-3 h-3 text-indigo-400" /> Review Questions
+                          <div className="mt-6 p-5 rounded-2xl bg-primary/10 border-2 border-primary/30">
+                            <span className="text-sm font-bold uppercase tracking-wider text-primary flex items-center gap-2 mb-3">
+                              <HelpCircle className="w-5 h-5" /> Quick Quiz
                             </span>
-                            <ul className="space-y-1 pl-4 list-disc text-slate-300 text-[11px]">
+                            <ul className="space-y-2 list-disc pl-6 text-foreground font-medium text-base">
                               {mod.review_questions.map((q, i) => (
                                 <li key={i}>{q}</li>
                               ))}
@@ -606,14 +606,14 @@ export default function StudyCompanionDashboard() {
 
                 {/* TAB 2: TERMINOLOGY */}
                 {activeTab === "terms" && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {studyPlan.key_terminology && studyPlan.key_terminology.map((t, idx) => (
-                      <div key={idx} className="glass-card rounded-xl p-4 space-y-1 border border-slate-800">
-                        <div className="font-bold text-emerald-400 text-sm flex items-center gap-1.5">
-                          <BookMarked className="w-3.5 h-3.5 text-emerald-400" />
+                      <div key={idx} className="bg-white rounded-2xl p-5 border-4 border-border hover:border-secondary transition-colors">
+                        <div className="font-display font-bold text-secondary text-xl flex items-center gap-2 mb-2">
+                          <BookMarked className="w-5 h-5" />
                           {t.term}
                         </div>
-                        <p className="text-slate-300 leading-relaxed text-xs pt-1">{t.definition}</p>
+                        <p className="text-foreground font-medium leading-relaxed">{t.definition}</p>
                       </div>
                     ))}
                   </div>
@@ -621,13 +621,13 @@ export default function StudyCompanionDashboard() {
 
                 {/* TAB 3: CHECKPOINT TIPS */}
                 {activeTab === "tips" && (
-                  <div className="space-y-3 text-xs">
+                  <div className="space-y-4">
                     {studyPlan.checkpoint_tips && studyPlan.checkpoint_tips.map((tip, idx) => (
-                      <div key={idx} className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-start gap-3">
-                        <div className="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold shrink-0 mt-0.5 border border-cyan-500/30">
+                      <div key={idx} className="p-5 rounded-2xl bg-white border-4 border-border flex items-start gap-4">
+                        <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center font-display font-bold shrink-0 shadow-sm rotate-[5deg]">
                           {idx + 1}
                         </div>
-                        <p className="text-slate-200 leading-relaxed">{tip}</p>
+                        <p className="text-foreground font-medium text-lg pt-1 leading-relaxed">{tip}</p>
                       </div>
                     ))}
                   </div>
@@ -638,19 +638,19 @@ export default function StudyCompanionDashboard() {
                   <div className="relative">
                     <button
                       onClick={copyJsonToClipboard}
-                      className="absolute right-3 top-3 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono flex items-center gap-1.5 border border-slate-700 transition-colors z-10 cursor-pointer"
+                      className="absolute right-4 top-4 px-4 py-2 rounded-lg bg-white border-2 border-foreground hover:bg-muted text-foreground font-bold flex items-center gap-2 transition-colors z-10 cursor-pointer shadow-sm"
                     >
                       {copiedJson ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" /> Copied!
+                          <Check className="w-4 h-4 text-accent" /> Copied!
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3.5 h-3.5" /> Copy JSON
+                          <Copy className="w-4 h-4" /> Copy Code
                         </>
                       )}
                     </button>
-                    <pre className="bg-[#04060d] p-5 rounded-2xl text-xs font-mono text-emerald-400 overflow-x-auto border border-slate-800 max-h-[500px] leading-relaxed">
+                    <pre className="bg-foreground p-6 rounded-2xl font-mono text-sm text-white overflow-x-auto border-4 border-border max-h-[500px] leading-relaxed">
                       {JSON.stringify(studyPlan, null, 2)}
                     </pre>
                   </div>
